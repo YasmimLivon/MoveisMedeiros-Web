@@ -91,11 +91,9 @@ const totalEmAndamento = computed(() =>
   listaObras.value.filter((o) => o.status.toLowerCase().includes('andamento')).length
 )
 
-  const totalComOcorrencia = computed(() =>
+const totalComOcorrencia = computed(() =>
   listaObras.value.filter((o) => o.status.toLowerCase().includes('ocorr')).length
 )
-  listaObras.value.filter((o) => o.status.toLowerCase().includes('ocorr')).length
-
 
 const formatarDoisDigitos = (valor) => String(valor).padStart(2, '0')
 
@@ -256,7 +254,7 @@ onMounted(carregarDadosDaApi)
               class="etiqueta-status"
               :class="ehOcorrencia(obra.status) ? 'selo-vermelho' : 'selo-verde'"
             >
-              {{ ehOcorrencia(obra.status) ? 'Com Ocorrência' : 'Em Andamento' }}
+              {{ obra.status }}
             </span>
           </div>
 
