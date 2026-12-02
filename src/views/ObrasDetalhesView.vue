@@ -279,8 +279,13 @@ const irParaSolucionarOcorrencia = async () => {
 
 const enviarFeedbackEConcluir = async () => {
   try {
-    const usuarioId = obterUsuarioId()
-    await api.patch(`/Obra/${obraId}/concluir`, null, { params: { usuarioId } })
+    const usuarioSalvo = JSON.parse(localStorage.getItem('usuario') || '{}')
+    const usuarioId = Number(usuarioSalvo.id || usuarioSalvo.Id || usuarioSalvo.usuarioId) || 1
+
+    await api.patch(`/Obra/${obraId}/concluir`, null, {
+      params: { usuarioId }
+    })
+
     alert('Feedback enviado e obra concluída com sucesso!')
     roteador.push('/obras')
   } catch (erro) {
